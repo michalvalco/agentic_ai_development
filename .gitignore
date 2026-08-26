@@ -242,4 +242,5 @@ site/
 !config.example.py
 
 # Keep empty directories with .gitkeep
-!**/.gitkeep_Archive/
+!**/.gitkeep
+_Archive/
