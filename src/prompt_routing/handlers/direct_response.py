@@ -20,6 +20,7 @@ from src.common.config import settings
 from src.common.cost_tracker import cost_tracker
 from src.common.logger import get_logger
 from src.common.models import Context
+from src.common.utils import reply_text
 from src.prompt_routing.handlers.base import BaseHandler
 from src.prompt_routing.models import HandlerResponse, IntentClassification, IntentType
 
@@ -59,10 +60,13 @@ class DirectResponseHandler(BaseHandler):
         from langchain_anthropic import ChatAnthropic
 
         return ChatAnthropic(
+            # No temperature: Claude Sonnet 5.5 refuses a non-default value, and the
+            # anthropic 2.x SDK's API version (2026-10-21) refuses any. max_tokens
+            # covers the model's thinking as well as the reply.
+            # The system prompt keeps the reply short.
             model=settings.default_model,
             anthropic_api_key=settings.anthropic_api_key,
-            max_tokens=512,  # Shorter for direct responses
-            temperature=0.7  # More conversational
+            max_tokens=16000,
         )
 
     async def _handle_impl(
@@ -102,7 +106,7 @@ Be conversational but professional."""
                     HumanMessage(content=query)
                 ])
 
-            result_text = response.content.strip()
+            result_text = reply_text(response).strip()
 
             logger.info(
                 "direct_response_generated",

@@ -88,13 +88,9 @@ def _get_fallback_pricing() -> Dict[str, Dict[str, float]]:
     
     Note: These prices may be outdated. Update pricing_config.yaml instead.
     """
-    # Anthropic Claude pricing (per million tokens) - as of 2025-11-07
+    # Anthropic Claude pricing (per million tokens) - as of 2026-12-18
     anthropic = {
-        "claude-3-opus-20240229": {"input": 15.00, "output": 75.00},
-        "claude-3-sonnet-20240229": {"input": 3.00, "output": 15.00},
-        "claude-3-5-sonnet-20240620": {"input": 3.00, "output": 15.00},
-        "claude-sonnet-4-20250514": {"input": 3.00, "output": 15.00},
-        "claude-3-haiku-20240307": {"input": 0.25, "output": 1.25},
+        "claude-sonnet-5-5": {"input": 2.00, "output": 10.00},
     }
     
     # OpenAI pricing (per million tokens) - as of 2025-11-07
@@ -134,7 +130,7 @@ def calculate_cost(
         Cost in USD
 
     Example:
-        >>> cost = calculate_cost("claude-sonnet-4-20250514", 1000, 500)
+        >>> cost = calculate_cost("claude-sonnet-5-5", 1000, 500)
         >>> print(f"${cost:.4f}")
     """
     if model not in MODEL_PRICING:
@@ -222,7 +218,7 @@ class CostTracker:
         Example:
             >>> tracker = CostTracker()
             >>> call = tracker.track_call(
-            ...     "claude-sonnet-4-20250514",
+            ...     "claude-sonnet-5-5",
             ...     1000,
             ...     500,
             ...     "intent_classification"

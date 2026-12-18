@@ -29,7 +29,7 @@ from src.common.cost_tracker import cost_tracker
 from src.common.exceptions import ClassificationError, InvalidResponseError
 from src.common.logger import get_logger
 from src.common.models import Context
-from src.common.utils import retry_on_rate_limit, sanitize_prompt
+from src.common.utils import reply_text, retry_on_rate_limit, sanitize_prompt
 
 from .models import (
     IntentClassification,
@@ -82,10 +82,12 @@ class IntentClassifier:
         from langchain_anthropic import ChatAnthropic
 
         return ChatAnthropic(
+            # No temperature: Claude Sonnet 5.5 refuses a non-default value, and the
+            # anthropic 2.x SDK's API version (2026-10-21) refuses any. max_tokens
+            # covers the model's thinking as well as the reply.
             model=settings.default_model,
             anthropic_api_key=settings.anthropic_api_key,
-            max_tokens=1024,
-            temperature=0.0  # Deterministic for classification
+            max_tokens=16000,
         )
 
     def _build_classification_prompt(
@@ -234,7 +236,7 @@ Guidelines:
                 response = await self.llm.ainvoke([system_msg, human_msg])
 
             # Extract content
-            content = response.content.strip()
+            content = reply_text(response).strip()
 
             # Handle markdown code blocks if present
             if content.startswith("```"):

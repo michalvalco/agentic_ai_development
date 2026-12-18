@@ -60,7 +60,7 @@ def test_settings() -> Settings:
     return Settings(
         anthropic_api_key="test-key-123",
         openai_api_key="test-key-456",
-        default_model="claude-sonnet-4-20250514",
+        default_model="claude-sonnet-5-5",
         environment="development",
         log_level="DEBUG",
         enable_cost_tracking=True,
@@ -146,7 +146,7 @@ def mock_llm(mock_llm_response):
     llm.invoke = Mock(return_value=response)
 
     # Add model name
-    llm.model_name = "claude-sonnet-4-20250514"
+    llm.model_name = "claude-sonnet-5-5"
 
     return llm
 
@@ -215,10 +215,9 @@ def real_anthropic_llm():
     from langchain_anthropic import ChatAnthropic
 
     return ChatAnthropic(
-        model="claude-sonnet-4-20250514",
+        model="claude-sonnet-5-5",
         anthropic_api_key=api_key,
-        max_tokens=1024,
-        temperature=0.0
+        max_tokens=16000,
     )
 
 
@@ -441,7 +440,7 @@ def get_test_models() -> List[str]:
         List of model identifiers
     """
     return [
-        "claude-sonnet-4-20250514",
+        "claude-sonnet-5-5",
         "gpt-4o-mini",
     ]
 

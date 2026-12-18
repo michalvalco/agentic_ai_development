@@ -35,6 +35,41 @@ T = TypeVar('T')
 
 
 # ============================================================================
+# LLM Replies
+# ============================================================================
+
+def reply_text(message: Any) -> str:
+    """
+    Return the text of a LangChain chat-model reply.
+
+    Claude Sonnet 5.5 thinks by default, so ChatAnthropic can return its reply
+    as a list of content blocks (thinking, then text) rather than a string.
+    A declined request (stop_reason "refusal") raises instead of reading as
+    an empty answer.
+
+    Args:
+        message: The AIMessage returned by ``ainvoke``
+
+    Returns:
+        The reply's text
+
+    Raises:
+        LLMProviderError: If the model declined the request
+    """
+    metadata = getattr(message, "response_metadata", None)
+    if isinstance(metadata, dict) and metadata.get("stop_reason") == "refusal":
+        raise LLMProviderError("Claude declined the request (stop_reason: refusal)")
+    content = message.content
+    if isinstance(content, str):
+        return content
+    return "".join(
+        block.get("text", "")
+        for block in content
+        if isinstance(block, dict) and block.get("type") == "text"
+    )
+
+
+# ============================================================================
 # Retry Utilities
 # ============================================================================
 
