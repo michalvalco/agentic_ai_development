@@ -172,7 +172,7 @@ class LLMCall(BaseModel):
     Record of a single LLM API call.
 
     Attributes:
-        model: Model identifier (e.g., "claude-sonnet-4")
+        model: Model identifier (e.g., "claude-sonnet-5-5")
         tokens: Token usage for this call
         cost_usd: Cost in USD
         latency_ms: Latency in milliseconds

@@ -95,7 +95,7 @@ class Settings(BaseSettings):
         description="OpenAI API key (optional fallback)"
     )
     default_model: str = Field(
-        default="claude-sonnet-4-20250514",
+        default="claude-sonnet-5-5",
         description="Default LLM model identifier"
     )
     fallback_model: Optional[str] = Field(
@@ -112,7 +112,7 @@ class Settings(BaseSettings):
         default=0.0,
         ge=0.0,
         le=2.0,
-        description="LLM temperature (0=deterministic, 2=creative)"
+        description="LLM temperature for OpenAI models (0=deterministic, 2=creative); not sent to Claude, which refuses it"
     )
 
     # ========================================================================
@@ -300,7 +300,6 @@ class Settings(BaseSettings):
         return {
             "model": self.default_model,
             "max_tokens": self.max_tokens_per_call,
-            "temperature": self.temperature,
         }
 
     def get_observability_config(self) -> dict:

@@ -150,7 +150,7 @@ The system loads configuration from multiple sources in order of precedence:
 # In .env file:
 
 # LLM Settings
-DEFAULT_MODEL=claude-sonnet-4-20250514
+DEFAULT_MODEL=claude-sonnet-5-5
 FALLBACK_MODEL=gpt-4o-mini
 MAX_TOKENS_PER_CALL=4096
 TEMPERATURE=0.0

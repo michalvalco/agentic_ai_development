@@ -188,7 +188,7 @@ cp .env.example .env
 from src.prompt_routing import Router, IntentClassifier
 
 # Initialize
-classifier = IntentClassifier(model="claude-sonnet-4-20250514")
+classifier = IntentClassifier(model="claude-sonnet-5-5")
 router = Router(classifier)
 
 # Route a user query
